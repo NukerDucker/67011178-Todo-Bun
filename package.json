@@ -1,0 +1,37 @@
+{
+  "name": "todo-list",
+  "version": "0.1.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backend": "bun backend/server.ts",
+    "watch:css": "tailwindcss -i ./frontend/src/index.css -o ./frontend/public/output.css --watch",
+    "frontend": "concurrently \"bun frontend/src/index.ts\" \"bun run watch:css\"",
+    "dev": "concurrently \"bun run frontend\" \"bun run backend\" \"bun run watch:css\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mysql2": "^3.16.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "@types/bun": "latest",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.23",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
